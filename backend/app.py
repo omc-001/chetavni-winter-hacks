@@ -30,9 +30,9 @@ def _store(data: bytes, parsed: dict)->dict:
     try:
         import boto3
         from botocore.config import Config
-        endpoint=LOCALSTACK_ENDPOINT or (None if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else "http://localhost:4566")
+        endpoint=(LOCALSTACK_ENDPOINT or "").strip() or (None if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else "http://localhost:4566")
         cfg=Config(connect_timeout=1,read_timeout=2,retries={"max_attempts":0}) if endpoint else Config()
-        common=dict(endpoint_url=endpoint,region_name=AWS_REGION,aws_access_key_id=AWS_KEY,aws_secret_access_key=AWS_SECRET,config=cfg)
+        common=dict(region_name=AWS_REGION,config=cfg); (common.update(endpoint_url=endpoint,aws_access_key_id=AWS_KEY,aws_secret_access_key=AWS_SECRET) if endpoint else None)
         s3=boto3.client("s3",**common); ddb=boto3.client("dynamodb",**common)
         if endpoint:
             if S3_BUCKET not in [b["Name"] for b in s3.list_buckets().get("Buckets",[])]: s3.create_bucket(Bucket=S3_BUCKET)

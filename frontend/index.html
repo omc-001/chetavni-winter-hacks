@@ -1,18 +1,258 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chetavni · चेतावनी</title><script src="https://cdn.tailwindcss.com?plugins=forms"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>body{font-family:Inter,'Noto Sans Devanagari',sans-serif;background:#F8F9FF;color:#0B1C30}.haze{background:linear-gradient(180deg,rgba(15,76,92,.14),rgba(248,249,255,0) 220px)}.hi{font-family:'Noto Sans Devanagari',sans-serif}body.night{background:#031427;color:#D3E4FE}body.night .surface{background:#0B1C30!important;color:#D3E4FE!important;border-color:#40484B!important}body.night select{color:#0B1C30}.mono{font-family:'JetBrains Mono',monospace}</style></head>
-<body><div class="haze min-h-screen"><header class="surface bg-white border-b border-slate-200"><div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4"><div class="flex gap-3 items-center"><div class="bg-[#003441] text-white rounded-lg p-2">❄</div><div><b class="text-lg">Chetavni · चेतावनी</b><p class="text-xs text-slate-500">IMD Bulletin to Grounded Shelter Action</p></div></div><div class="flex items-center gap-4"><span id="storage-badge" class="text-xs text-slate-500">● Checking S3 + DynamoDB…</span><div class="rounded-full bg-slate-100 p-1"><button id="en" class="rounded-full bg-[#003441] text-white px-3 py-1" onclick="setLang('en')">English</button><button id="hi" class="rounded-full px-3 py-1 hi" onclick="setLang('hi')">हिन्दी</button></div><button class="border rounded px-3 py-2 text-sm" onclick="document.body.classList.toggle('night')">☾ Night Shift</button></div></div></header>
-<section class="surface border-b bg-white/70"><div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap gap-3 items-center"><label class="text-sm">State / Region <select id="region" class="ml-2 rounded border-slate-300" onchange="render()"></select></label><input hidden id="pdf" type="file" accept="application/pdf" onchange="uploadPdf(this.files[0])"><button class="bg-[#003441] text-white rounded px-4 py-2" onclick="document.querySelector('#pdf').click()">Upload IMD PDF</button><button class="border rounded px-4 py-2" onclick="loadReplay()">Load 20 Dec 2026 Replay</button><span id="status" class="ml-auto text-sm text-slate-500"></span></div></section>
-<main class="max-w-7xl mx-auto px-6 py-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"><section class="surface lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6"><div class="flex justify-between border-b pb-4"><div><p id="date" class="text-xs text-slate-500">20 Dec 2026</p><p class="text-xs mt-1">Night-Shelter Caretaker Brief</p><h1 id="heading" class="text-3xl font-bold mt-3">Uttar Pradesh</h1><div id="hazards" class="flex gap-2 mt-3 flex-wrap"></div></div><button class="rounded bg-[#003441] text-white px-3 py-2 h-fit" onclick="listen()">🔊 Listen / सुनें</button></div><p class="text-sm text-slate-500 py-4">Select an action to inspect its exact source sentence in the bulletin.</p><div class="flex justify-between items-center"><h2 class="font-semibold">Cold Day Precautions</h2><span id="readiness" class="text-sm">Loading shift checklist…</span></div><div id="cold" class="space-y-2 mt-3"></div><h2 class="font-semibold mt-6">Dense Fog Precautions</h2><div id="fog" class="space-y-2 mt-3"></div><div class="flex gap-3 mt-5"><button class="rounded bg-[#AC3400] text-white px-4 py-2" onclick="copyBrief()">Copy Brief</button><span id="copy-status" class="text-sm self-center"></span></div></section>
-<aside class="lg:col-span-5 space-y-5 lg:sticky lg:top-6"><article class="surface bg-[#EFF4FF] rounded-xl border p-6"><div class="flex justify-between"><h2 class="font-semibold text-lg">Grounded Source Trace</h2><span class="text-xs text-emerald-800">Verified exact match</span></div><p id="trace-title" class="font-medium mt-4"></p><blockquote id="trace-quote" class="bg-white border-l-2 border-[#003441] p-4 mt-3 rounded text-base"></blockquote><p id="trace-count" class="text-sm text-emerald-800 mt-3"></p></article><article class="surface bg-white rounded-xl border p-6"><h2 class="font-semibold">AWS Storage Proof</h2><p class="text-xs text-slate-500 mt-3">S3 Object Key</p><p id="s3" class="mono text-xs break-all">Awaiting API response</p><p class="text-xs text-slate-500 mt-3">DynamoDB Record ID</p><p id="ddb" class="mono text-xs break-all">Awaiting API response</p></article></aside></div></main><footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-slate-500">Independent prototype, not affiliated with IMD.</footer></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chetavni · चेतावनी</title><script src="https://cdn.tailwindcss.com?plugins=forms"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+body{font-family:Inter,'Noto Sans Devanagari',sans-serif;background:#F8F9FF;color:#0B1C30}
+.haze{background:linear-gradient(180deg,rgba(15,76,92,.14),rgba(248,249,255,0) 220px)}
+.hi{font-family:'Noto Sans Devanagari',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.action-card{transition:all .15s ease}
+.action-card.active{border-color:#003441!important;border-left-width:4px!important;background:#EEF6F8!important;box-shadow:0 2px 8px rgba(0,52,65,.08)}
+.action-card.done span button{text-decoration:line-through;opacity:.65}
+body.night{background:#031427;color:#D3E4FE}
+body.night .surface{background:#0B1C30!important;color:#D3E4FE!important;border-color:#2A3F54!important}
+body.night .action-card.active{background:#122B40!important;border-color:#38BDF8!important}
+body.night #trace-quote{background:#061220!important;color:#E2E8F0!important;border-color:#38BDF8!important}
+body.night select{color:#0B1C30}
+</style></head>
+<body><div class="haze min-h-screen">
+<header class="surface bg-white border-b border-slate-200"><div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+  <div class="flex gap-3 items-center"><div class="bg-[#003441] text-white rounded-lg p-2.5 text-lg leading-none">&#10052;</div><div><b class="text-lg tracking-tight">Chetavni · चेतावनी</b><p class="text-xs text-slate-500">IMD Bulletin to Grounded Shelter Action</p></div></div>
+  <div class="flex items-center gap-3 flex-wrap"><span id="storage-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">&#9679; Connecting to AWS…</span><div class="rounded-full bg-slate-100 p-1"><button id="en" class="rounded-full bg-[#003441] text-white px-3 py-1 text-sm font-medium" onclick="setLang('en')">English</button><button id="hi" class="rounded-full px-3 py-1 text-sm font-medium hi" onclick="setLang('hi')">हिन्दी</button></div><button id="night-btn" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-medium hover:bg-slate-50" onclick="toggleNight()">&#9790; Night Shift</button></div>
+</div></header>
+
+<section class="surface border-b bg-white/80"><div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap gap-3 items-center">
+  <label class="text-sm font-medium">State / Region <select id="region" class="ml-2 rounded-lg border-slate-300 text-sm" onchange="render()"></select></label>
+  <input hidden id="pdf" type="file" accept="application/pdf" onchange="uploadPdf(this.files[0])">
+  <button class="bg-[#003441] hover:bg-[#004a5c] text-white rounded-lg px-4 py-2 text-sm font-medium" onclick="document.querySelector('#pdf').click()">Upload IMD PDF</button>
+  <button class="border border-slate-300 hover:bg-slate-50 rounded-lg px-4 py-2 text-sm font-medium" onclick="loadReplay()">Load 20 Dec 2026 Replay</button>
+  <span id="status" class="ml-auto text-sm font-medium text-slate-500"></span>
+</div></section>
+
+<main class="max-w-7xl mx-auto px-6 py-7"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <section class="surface lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+    <div id="alert-banner" class="hidden px-6 py-2.5 text-xs font-bold tracking-wide uppercase flex justify-between items-center"></div>
+    <div class="p-6">
+      <div class="flex flex-wrap justify-between items-start gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <p id="date" class="text-xs font-medium text-slate-500 uppercase tracking-wider">20 Dec 2026</p>
+          <p class="text-xs text-slate-500 mt-0.5">Night-Shelter Caretaker Brief</p>
+          <h1 id="heading" class="text-3xl font-bold mt-2 tracking-tight">Loading…</h1>
+          <div id="hazards" class="flex gap-2 mt-3 flex-wrap"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="rounded-lg bg-[#003441] hover:bg-[#004a5c] text-white px-3.5 py-2 text-sm font-medium" onclick="listen()">Listen / सुनें</button>
+          <button class="rounded-lg bg-[#AC3400] hover:bg-[#8f2b00] text-white px-3.5 py-2 text-sm font-medium" onclick="copyBrief()">Copy Brief</button>
+          <button class="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 text-sm font-medium" onclick="shareWhatsApp()">WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="py-4 border-b border-slate-100">
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-slate-500">Click any action to inspect its verbatim IMD source sentence.</span>
+          <span id="copy-status" class="text-xs font-semibold text-emerald-700"></span>
+        </div>
+        <div class="mt-3">
+          <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+            <span class="uppercase tracking-wider text-slate-500">Shift Readiness</span>
+            <span id="readiness" class="text-[#003441]">0/0</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden"><div id="readiness-bar" class="bg-[#003441] h-2 rounded-full transition-all duration-300" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <h2 class="font-semibold text-base mt-5 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-500"></span>Cold Day Precautions</h2>
+      <div id="cold" class="space-y-2.5 mt-3"></div>
+      <h2 class="font-semibold text-base mt-6 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Dense Fog Precautions</h2>
+      <div id="fog" class="space-y-2.5 mt-3"></div>
+    </div>
+  </section>
+
+  <aside class="lg:col-span-5 space-y-5 lg:sticky lg:top-6">
+    <article class="surface bg-[#EFF4FF] rounded-2xl border border-blue-100 p-6 shadow-sm">
+      <div class="flex justify-between items-center gap-2">
+        <h2 class="font-semibold text-lg">Grounded Source Trace</h2>
+        <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">&#10003; Verified exact match</span>
+      </div>
+      <p id="trace-title" class="font-medium mt-4 text-sm"></p>
+      <blockquote id="trace-quote" class="bg-white border-l-4 border-[#003441] p-4 mt-3 rounded-r-lg text-sm italic text-slate-700 leading-relaxed shadow-xs"></blockquote>
+      <div class="flex justify-between items-center mt-3 pt-3 border-t border-blue-200/60">
+        <p id="trace-count" class="text-xs font-semibold text-emerald-800"></p>
+        <span id="trace-date" class="text-xs text-slate-500 mono"></span>
+      </div>
+    </article>
+
+    <article class="surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex justify-between items-center">
+        <h2 class="font-semibold">AWS Storage Proof</h2>
+        <span class="text-[11px] font-medium text-slate-400 mono">ap-south-1</span>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">S3 Object Key</p>
+      <p id="s3" class="mono text-xs bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 mt-1 break-all text-slate-700">Awaiting API response</p>
+      <p class="text-xs text-slate-500 mt-3">DynamoDB Record ID</p>
+      <p id="ddb" class="mono text-xs bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 mt-1 break-all text-slate-700">Awaiting API response</p>
+    </article>
+  </aside>
+</div></main>
+<footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+  <span>Decision support only. Follow official IMD instructions. Independent prototype, not affiliated with IMD.</span>
+  <span class="font-medium text-slate-600">Built on AWS (Lambda + S3 + DynamoDB)</span>
+</footer></div>
+
 <script>
-const configuredApi=window.API_URL||new URLSearchParams(location.search).get('api')||`${location.protocol}//${location.hostname||'localhost'}:8000`;const API=configuredApi.replace(/\/$/,'');const API_BASES=[`${location.protocol}//${location.host}`,API,'http://127.0.0.1:8000','http://localhost:8000'].filter((v,i,a)=>a.indexOf(v)===i);let data=null,lang='en',selected=null;const $=x=>document.getElementById(x);const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function requestApi(path,options){let last='';for(const base of API_BASES){const url=base+path;try{const r=await fetch(url,options);let x;try{x=await r.json()}catch{last=`${url} returned non-JSON HTTP ${r.status}`;continue}if(!r.ok){last=`${url} returned HTTP ${r.status}: ${x.error||r.statusText}`;if(r.status===404||r.status>=500)continue;throw Error(last)}return x}catch(e){last=`Could not reach ${url}: ${e.message}`}}throw Error(`${last}. Tried: ${API_BASES.map(b=>b+path).join(', ')}. Start the demo with run.ps1 from the chetavni folder.`)}
-async function send(blob){$('status').textContent='Parsing and storing…';try{acceptData(await requestApi('/api/upload',{method:'POST',headers:{'content-type':'application/pdf'},body:blob}))}catch(e){$('status').textContent='API error: '+e.message}}
-function acceptData(x){data={...x,regions:Array.isArray(x.regions)?x.regions:[],warnings:Array.isArray(x.warnings)?x.warnings:[],actions:Array.isArray(x.actions)?x.actions:[]};selected=null;$('date').textContent=data.date||'Bulletin';const stored=data.storage?.status==='stored';$('storage-badge').textContent=stored?'● AWS Storage · S3 + DynamoDB':'● Storage fallback · LocalStack offline';$('storage-badge').className=stored?'text-xs text-emerald-800':'text-xs text-amber-800';$('s3').textContent=data.storage?.s3_key||data.storage?.error||'LocalStack storage unavailable';$('ddb').textContent=data.storage?.dynamodb_record_id||data.storage?.error||'LocalStack storage unavailable';$('status').textContent=`Loaded ${data.warnings.length} verified warnings`;const regs=data.regions.map(g=>g.region).filter(Boolean);$('region').innerHTML=regs.map(v=>`<option>${esc(v)}</option>`).join('');if(!regs.length)$('status').textContent='API returned no region groups';render()}
-async function loadReplay(){try{$('status').textContent='Loading replay…';acceptData(await requestApi('/api/replay'))}catch(e){$('status').textContent='API error: '+e.message}}
-function uploadPdf(f){if(f)send(f)}function group(){return data?.regions?.find(x=>x.region===$('region').value)}function render(){if(!data)return;const g=group();if(!g)return;$('heading').textContent=g.region;$('hazards').innerHTML=(Array.isArray(g.hazards)?g.hazards:[]).map(h=>`<span class="rounded bg-amber-100 text-amber-900 px-2 py-1 text-xs">${esc((h.severity||'').replaceAll('_',' '))} · ${esc((h.hazard||'').replaceAll('_',' '))}</span>`).join('');const actions=Array.isArray(g.actions)?g.actions:[];$('cold').innerHTML='';$('fog').innerHTML='';actions.forEach((a,i)=>{const cold=a.hazard==='cold_day';const text=lang==='hi'?(a.text_hi||a.text):a.text;const row=document.createElement('label');row.className='surface block border rounded-lg p-3 flex gap-3 items-start bg-white cursor-pointer';row.innerHTML=`<input class="ready mt-1" type="checkbox"><span class="flex-1"><button type="button" class="text-left hover:underline" data-action="${i}">${esc(text)}</button></span>`;row.querySelector('[data-action]').onclick=()=>{selected=a;$('trace-title').textContent=text;$('trace-quote').textContent=a.source_sentence;$('trace-count').textContent=`${actions.length} of ${actions.length} action lines traced to IMD source, 0 invented`};row.querySelector('input').onchange=readiness;(cold?$('cold'):$('fog')).appendChild(row)});if(!selected||!actions.includes(selected))selected=actions.find(a=>a.hazard==='cold_day')||actions[0]||null;if(selected){$('trace-title').textContent=lang==='hi'?(selected.text_hi||selected.text):selected.text;$('trace-quote').textContent=selected.source_sentence}else{$('trace-title').textContent='No action lines for this region';$('trace-quote').textContent='No traced action is available in the selected region.'}$('trace-count').textContent=`${actions.length} of ${actions.length} action lines traced to IMD source, 0 invented`;readiness()}
-function readiness(){const all=[...document.querySelectorAll('.ready')];$('readiness').textContent=`Shift Readiness: ${all.filter(x=>x.checked).length}/${all.length}`}
-function setLang(l){lang=l;$('en').classList.toggle('bg-[#003441]',l==='en');$('en').classList.toggle('text-white',l==='en');$('hi').classList.toggle('bg-[#003441]',l==='hi');$('hi').classList.toggle('text-white',l==='hi');render()}
-function listen(){if(!selected){$('status').textContent='Select an action first to listen.';return}if(!('speechSynthesis'in window)){ $('status').textContent='Speech synthesis is unavailable in this browser.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lang==='hi'?(selected.text_hi||selected.text):selected.text);u.lang=lang==='hi'?'hi-IN':'en-IN';speechSynthesis.speak(u)}
-async function copyBrief(){if(!data)return;const g=group();const body=`Chetavni · ${g.region} · ${data.date}\n`+g.actions.map(a=>`• ${lang==='hi'?(a.text_hi||a.text):a.text}\n  IMD: ${a.source_sentence}`).join('\n');await navigator.clipboard.writeText(body);$('copy-status').textContent='Brief copied'}
+const LIVE_AWS_API='https://gaizxm7kh3gzh3x6is35fqqesa0bzoas.lambda-url.ap-south-1.on.aws';
+const configuredApi=window.API_URL||new URLSearchParams(location.search).get('api')||LIVE_AWS_API;
+const API=configuredApi.replace(/\/$/,'');
+const API_BASES=[API,'http://127.0.0.1:8000','http://localhost:8000'].filter((v,i,a)=>v&&a.indexOf(v)===i);
+let data=null,lang='en',selected=null;
+const $=x=>document.getElementById(x);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toggleNight(){
+  const on=document.body.classList.toggle('night');
+  try{localStorage.setItem('chetavni-night',on?'1':'0')}catch{}
+}
+try{if(localStorage.getItem('chetavni-night')==='1')document.body.classList.add('night')}catch{}
+
+function showSkeleton(){
+  const sk='<div class="animate-pulse space-y-2.5"><div class="h-12 bg-slate-200/70 rounded-xl"></div><div class="h-12 bg-slate-200/70 rounded-xl"></div><div class="h-12 bg-slate-200/70 rounded-xl"></div></div>';
+  $('cold').innerHTML=sk;$('fog').innerHTML=sk;
+}
+
+function severityStyle(h){
+  const s=(h.severity||'').toLowerCase();
+  if(s.includes('severe')) return 'bg-red-100 text-red-900 border border-red-200 font-semibold';
+  if(s.includes('very_dense')||s.includes('very dense')) return 'bg-orange-100 text-orange-900 border border-orange-200 font-semibold';
+  return 'bg-amber-100 text-amber-900 border border-amber-200 font-medium';
+}
+
+function updateBanner(g){
+  const b=$('alert-banner');
+  const hs=Array.isArray(g.hazards)?g.hazards:[];
+  if(!hs.length){b.classList.add('hidden');return}
+  const hasSevere=hs.some(h=>(h.severity||'').toLowerCase().includes('severe'));
+  const hasVeryDense=hs.some(h=>(h.severity||'').toLowerCase().includes('very'));
+  b.className='px-6 py-2.5 text-xs font-bold tracking-wide uppercase flex justify-between items-center '+(hasSevere?'bg-red-600 text-white':hasVeryDense?'bg-orange-500 text-white':'bg-amber-400 text-amber-950');
+  const label=hasSevere?'SEVERE ALERT · TAKE ACTION':hasVeryDense?'VERY DENSE FOG ALERT':'WINTER WEATHER WATCH';
+  b.innerHTML=`<span>${label}</span><span>${esc(g.region)} · ${esc(data.date||'')}</span>`;
+}
+
+async function requestApi(path,options){
+  let last='';
+  for(const base of API_BASES){
+    const url=base+path;
+    try{
+      const r=await fetch(url,options);
+      let x;try{x=await r.json()}catch{last=`${url} returned non-JSON HTTP ${r.status}`;continue}
+      if(!r.ok){last=`${url} returned HTTP ${r.status}: ${x.error||r.statusText}`;if(r.status===404||r.status>=500)continue;throw Error(last)}
+      return x;
+    }catch(e){last=`Could not reach ${url}: ${e.message}`}
+  }
+  throw Error(`${last}. Tried: ${API_BASES.map(b=>b+path).join(', ')}.`);
+}
+
+async function send(blob){showSkeleton();$('status').textContent='Parsing and storing to AWS…';try{acceptData(await requestApi('/api/upload',{method:'POST',headers:{'content-type':'application/pdf'},body:blob}))}catch(e){$('status').textContent='API error: '+e.message}}
+
+function acceptData(x){
+  data={...x,regions:Array.isArray(x.regions)?x.regions:[],warnings:Array.isArray(x.warnings)?x.warnings:[],actions:Array.isArray(x.actions)?x.actions:[]};
+  selected=null;
+  $('date').textContent=data.date||'Bulletin';
+  $('trace-date').textContent=data.date?`IMD · ${data.date}`:'';
+  const stored=data.storage?.status==='stored';
+  $('storage-badge').textContent=stored?'● AWS Storage · S3 + DynamoDB':'● Storage fallback · Offline';
+  $('storage-badge').className=stored?'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800':'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+  $('s3').textContent=data.storage?.s3_key||data.storage?.error||'Storage unavailable';
+  $('ddb').textContent=data.storage?.dynamodb_record_id||data.storage?.error||'Storage unavailable';
+  $('status').textContent=`Loaded ${data.warnings.length} verified warnings`;
+  const regs=data.regions.map(g=>g.region).filter(Boolean);
+  $('region').innerHTML=regs.map(v=>`<option>${esc(v)}</option>`).join('');
+  if(!regs.length)$('status').textContent='API returned no region groups';
+  render();
+}
+
+async function loadReplay(){showSkeleton();try{$('status').textContent='Loading replay…';acceptData(await requestApi('/api/replay'))}catch(e){$('status').textContent='API error: '+e.message}}
+function uploadPdf(f){if(f)send(f)}
+function group(){return data?.regions?.find(x=>x.region===$('region').value)}
+
+function updateTrace(a,actions){
+  selected=a;
+  if(a){
+    $('trace-title').textContent=lang==='hi'?(a.text_hi||a.text):a.text;
+    $('trace-quote').textContent=`"${a.source_sentence}"`;
+  }else{
+    $('trace-title').textContent='No action lines for this region';
+    $('trace-quote').textContent='No traced action is available in the selected region.';
+  }
+  $('trace-count').textContent=`${actions.length} of ${actions.length} action lines traced to IMD source, 0 invented`;
+  document.querySelectorAll('.action-card').forEach(el=>{
+    el.classList.toggle('active', Number(el.dataset.idx)===actions.indexOf(a));
+  });
+}
+
+function render(){
+  if(!data)return;
+  const g=group();if(!g)return;
+  updateBanner(g);
+  $('heading').textContent=g.region;
+  $('hazards').innerHTML=(Array.isArray(g.hazards)?g.hazards:[]).map(h=>`<span class="rounded-full px-3 py-1 text-xs ${severityStyle(h)}">${esc((h.severity||'').replaceAll('_',' '))} · ${esc((h.hazard||'').replaceAll('_',' '))}</span>`).join('');
+  const actions=Array.isArray(g.actions)?g.actions:[];
+  $('cold').innerHTML='';$('fog').innerHTML='';
+  if(!selected||!actions.includes(selected))selected=actions.find(a=>a.hazard==='cold_day')||actions[0]||null;
+  actions.forEach((a,i)=>{
+    const cold=a.hazard==='cold_day';
+    const text=lang==='hi'?(a.text_hi||a.text):a.text;
+    const row=document.createElement('div');
+    row.dataset.idx=i;
+    row.className='surface action-card border border-slate-200 rounded-xl p-3.5 flex gap-3 items-start bg-white cursor-pointer hover:border-slate-400';
+    row.innerHTML=`<input class="ready mt-1 rounded text-[#003441] focus:ring-[#003441]" type="checkbox"><span class="flex-1 text-sm leading-snug"><button type="button" class="text-left w-full" data-action="${i}">${esc(text)}</button></span>`;
+    row.onclick=(e)=>{if(e.target.tagName!=='INPUT')updateTrace(a,actions)};
+    const cb=row.querySelector('input');
+    cb.onchange=()=>{row.classList.toggle('done',cb.checked);readiness()};
+    (cold?$('cold'):$('fog')).appendChild(row);
+  });
+  updateTrace(selected,actions);
+  readiness();
+}
+
+function readiness(){
+  const all=[...document.querySelectorAll('.ready')];
+  const done=all.filter(x=>x.checked).length;
+  const pct=all.length?Math.round((done/all.length)*100):0;
+  $('readiness-bar').style.width=pct+'%';
+  $('readiness-bar').className=`h-2 rounded-full transition-all duration-300 ${pct===100?'bg-emerald-600':'bg-[#003441]'}`;
+  $('readiness').textContent=pct===100&&all.length?`Shift Ready (${done}/${all.length})`:`${done}/${all.length} completed`;
+  $('readiness').className=pct===100&&all.length?'text-emerald-700 font-bold':'text-[#003441]';
+}
+
+function setLang(l){
+  lang=l;
+  $('en').classList.toggle('bg-[#003441]',l==='en');$('en').classList.toggle('text-white',l==='en');
+  $('hi').classList.toggle('bg-[#003441]',l==='hi');$('hi').classList.toggle('text-white',l==='hi');
+  render();
+}
+
+function listen(){
+  if(!selected){$('status').textContent='Select an action first to listen.';return}
+  if(!('speechSynthesis'in window)){$('status').textContent='Speech synthesis is unavailable in this browser.';return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(lang==='hi'?(selected.text_hi||selected.text):selected.text);
+  u.lang=lang==='hi'?'hi-IN':'en-IN';
+  speechSynthesis.speak(u);
+}
+
+function formatBrief(){
+  const g=group();
+  return `[Chetavni Alert] ${g.region} (${data.date})\n`+g.actions.map(a=>`- ${lang==='hi'?(a.text_hi||a.text):a.text}`).join('\n')+`\n\nVerified from IMD Press Release (${data.date})`;
+}
+
+async function copyBrief(){
+  if(!data)return;
+  await navigator.clipboard.writeText(formatBrief());
+  $('copy-status').textContent='Brief copied!';
+  setTimeout(()=>$('copy-status').textContent='',2500);
+}
+
+function shareWhatsApp(){
+  if(!data)return;
+  window.open('https://wa.me/?text='+encodeURIComponent(formatBrief()),'_blank');
+}
+
 window.addEventListener('load',loadReplay);
 </script></body></html>
