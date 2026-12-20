@@ -1,0 +1,706 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chetavni · चेतावनी — Night-Shelter Caretaker Brief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#DCF5FF',
+        'light-on-primary-tint': '#001F28',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE8',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#482700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-primary-tint': '#003542',
+        'dark-on-primary-tint': '#DCF5FF',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#B43700',
+        'dark-on-secondary-container': '#FFD8CC',
+        'dark-tertiary': '#F3BC87',
+        'dark-on-tertiary': '#492901',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-on-surface': '#D3E4FE',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'devanagari-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Minimal Top Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-md">shield_with_heart</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-gutter-sm">
+              <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Chetavni · चेतावनी</span>
+            </div>
+            <p id="brand-subtitle" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              IMD Bulletin to Grounded Shelter Action
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <!-- Subtle AWS Pipeline Status Indicator -->
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant" title="AWS S3 and DynamoDB pipeline active">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="AWS Pipeline Online" class="inline-block w-2 h-2 rounded-full bg-success shrink-0"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">AWS Pipeline · S3 + DynamoDB</span>
+          </div>
+
+          <!-- Clean English / हिन्दी Language Switcher -->
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/60">
+            <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">English</span>
+            </button>
+            <button id="lang-hi" type="button" onclick="setLanguage(&#39;hi&#39;)" class="px-gutter-md py-gutter-xs rounded-full font-devanagari text-devanagari-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="devanagari-sm">हिन्दी</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Clean Control & Upload Strip -->
+    <section aria-label="Bulletin controls" class="bg-light-surface border-b border-light-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- State / Region Selector -->
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-gutter-sm">
+            <span id="state-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">State / Region</span>
+            <select id="state-selector" onchange="selectState(this.value)" class="font-label text-label-lg text-light-on-surface bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="up" selected>Uttar Pradesh</option>
+              <option value="bihar">Bihar</option>
+              <option value="uk">Uttarakhand</option>
+              <option value="hcd">Haryana Chandigarh &amp; Delhi</option>
+              <option value="hp">Himachal Pradesh</option>
+            </select>
+          </label>
+
+          <!-- Primary Upload IMD PDF Button -->
+          <input id="pdf-upload-input" type="file" accept=".pdf" class="hidden" onchange="handlePdfUpload(event)">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;pdf-upload-input&#39;).click()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+            <span id="btn-upload-label" class="font-label text-label-lg" data-design-text-token="label-lg">Upload IMD PDF</span>
+          </button>
+
+          <!-- Secondary Load Replay Button -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="loadReplay()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">history</span>
+            <span id="btn-replay-label" class="font-label text-label-lg" data-design-text-token="label-lg">Load 20 Dec 2026 Replay</span>
+          </button>
+        </div>
+
+        <!-- High-Trust Verification Readout -->
+        <div class="flex items-center gap-gutter-sm text-on-success-container">
+          <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">verified_user</span>
+          <span id="trust-readout" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            100% Traced to IMD Source · 0 Invented Lines
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Main Two-Column Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column (Primary Focus — Night-Shelter Caretaker Brief) -->
+        <section aria-label="Night-Shelter Caretaker Brief" class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/40">
+
+          <!-- Editorial State Header -->
+          <div class="flex flex-wrap items-start justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant/40">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span id="bulletin-date" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">20 Dec 2026</span>
+                <span class="text-light-outline-variant" aria-hidden="true">·</span>
+                <span id="bulletin-tag" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Night-Shelter Caretaker Brief</span>
+              </div>
+              <h1 id="state-heading" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+                Uttar Pradesh
+              </h1>
+              <!-- Active Hazard Indicators -->
+              <div id="hazard-list" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <span data-component-id="badge-hazard" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                  <span id="hazard-cold-label" class="font-label text-label-sm" data-design-text-token="label-sm">Severe Cold Day</span>
+                </span>
+                <span data-component-id="badge-fog" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">foggy</span>
+                  <span id="hazard-fog-label" class="font-label text-label-sm" data-design-text-token="label-sm">Very Dense Fog</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Prominent Listen / सुनें Audio Playback Button -->
+            <button id="listen-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleAudio()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span id="listen-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+              <span id="listen-label" class="font-label text-label-lg" data-design-text-token="label-lg">Listen / सुनें</span>
+            </button>
+          </div>
+
+          <!-- Instruction hint -->
+          <p id="click-hint" class="font-body text-body-md text-light-on-surface-variant pt-gutter-lg pb-gutter-md text-pretty" data-design-text-token="body-md">
+            Select any action item below to inspect its exact verbatim source sentence in the official IMD Press Release.
+          </p>
+
+          <!-- Checklist 1: Cold Day Precautions -->
+          <div class="pt-gutter-md pb-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">thermostat_auto</span>
+                <h2 id="cold-section-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Cold Day Precautions
+                </h2>
+              </div>
+              <span id="cold-count" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 actions</span>
+            </div>
+
+            <div id="cold-checklist" class="flex flex-col gap-gutter-sm" role="listbox" aria-label="Cold Day Precautions">
+              <!-- Populated by inline script -->
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="border-t border-light-outline-variant/40 my-gutter-md"></div>
+
+          <!-- Checklist 2: Dense Fog Precautions -->
+          <div class="pt-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-warning" aria-hidden="true">visibility_off</span>
+                <h2 id="fog-section-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Dense Fog Precautions
+                </h2>
+              </div>
+              <span id="fog-count" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 actions</span>
+            </div>
+
+            <div id="fog-checklist" class="flex flex-col gap-gutter-sm" role="listbox" aria-label="Dense Fog Precautions">
+              <!-- Populated by inline script -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Column (Sticky Grounded Trace & AWS Proof Panel) -->
+        <aside aria-label="Grounded Source Trace and AWS Proof" class="lg:col-span-5 lg:sticky lg:top-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- Grounded Trace Panel -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low rounded-lg p-gutter-xl border border-light-outline-variant/40">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">fact_check</span>
+                <h2 id="trace-panel-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Grounded Source Trace
+                </h2>
+              </div>
+
+              <!-- Verified Exact Match Indicator -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                <span id="verified-label" class="font-label text-label-sm" data-design-text-token="label-sm">Verified Exact Match</span>
+              </span>
+            </header>
+
+            <!-- Selected Action Context -->
+            <div class="mb-gutter-md">
+              <span id="trace-action-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                SELECTED ACTION ITEM
+              </span>
+              <p id="trace-selected-title" class="font-title text-title-md text-light-on-surface mt-gutter-xs text-pretty" data-design-text-token="title-md">
+                Provide layered woollen clothing
+              </p>
+            </div>
+
+            <!-- Verbatim IMD Sentence -->
+            <blockquote class="bg-light-surface-container-lowest rounded-md p-gutter-lg border-l-2 border-light-primary mb-gutter-md">
+              <p id="trace-verbatim" class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+                “Wear several layers of loose fitting, light weight; warm woollen clothing rather than one heavy layer of clothing.”
+              </p>
+            </blockquote>
+
+            <!-- Section Reference -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-light-on-surface-variant pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+                <span id="trace-section-ref" class="font-mono text-mono-sm" data-design-text-token="mono-sm">
+                  IMD Press Release · Sec 4.2 (Cold Day Impact)
+                </span>
+              </div>
+              <span id="trace-page-ref" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                Page 3 · Para 2
+              </span>
+            </div>
+          </article>
+
+          <!-- Compact AWS Storage Proof Block -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50">
+            <header class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">cloud_done</span>
+                <h3 id="aws-proof-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  AWS Storage Proof
+                </h3>
+              </div>
+              <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Immutable Audit</span>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-light-surface">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">S3 Object Key</dt>
+                <dd id="aws-s3-key" class="font-mono text-mono-sm text-light-on-surface break-all" data-design-text-token="mono-sm">
+                  s3://chetavni-bulletins/2026-12-20.pdf
+                </dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-light-surface">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DynamoDB Record ID</dt>
+                <dd id="aws-ddb-id" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">
+                  ChetavniBulletins · UP#2026-12-20
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const ACTION_DATA = {
+      cold: [
+        {
+          id: 'cold-1',
+          enTitle: 'Provide layered woollen clothing',
+          enDesc: 'Issue multiple layers of loose-fitting, lightweight woollen clothing rather than a single heavy garment.',
+          hiTitle: 'परतदार ऊनी कपड़े उपलब्ध कराएं',
+          hiDesc: 'एक भारी कपड़ा देने के बजाय हल्के, ढीले-ढाले ऊनी कपड़ों की कई परतें पहनाएं।',
+          verbatim: '“Wear several layers of loose fitting, light weight; warm woollen clothing rather than one heavy layer of clothing.”',
+          sectionRef: 'IMD Press Release · Sec 4.2 (Cold Day Impact)',
+          pageRef: 'Page 3 · Para 2'
+        },
+        {
+          id: 'cold-2',
+          enTitle: 'Cover head, neck, hands, and toes',
+          enDesc: 'Ensure residents wear caps, mufflers, gloves, and warm socks, as major body heat loss occurs through extremities.',
+          hiTitle: 'सिर, गर्दन, हाथ और पैर ढककर रखें',
+          hiDesc: 'सुनिश्चित करें कि आश्रय में रहने वाले लोग टोपी, मफलर, दस्ताने और मोज़े पहनें क्योंकि शरीर की अधिकांश गर्मी यहीं से निकलती है।',
+          verbatim: '“Cover your head, neck, hands and toes adequately as majority of heat loss occurs through these body parts.”',
+          sectionRef: 'IMD Press Release · Sec 4.2 (Cold Day Impact)',
+          pageRef: 'Page 3 · Para 2'
+        },
+        {
+          id: 'cold-3',
+          enTitle: 'Keep bedding and clothing dry',
+          enDesc: 'Inspect blankets and inner garments regularly; replace damp clothing immediately to prevent rapid body cooling.',
+          hiTitle: 'बिस्तर और कपड़ों को सूखा रखें',
+          hiDesc: 'कंबल और कपड़ों की नियमित जांच करें; शरीर को तेजी से ठंडा होने से बचाने के लिए गीले कपड़े तुरंत बदलें।',
+          verbatim: '“Keep dry; if wet, change cloths immediately to prevent loss of body heat.”',
+          sectionRef: 'IMD Press Release · Sec 4.2 (Cold Day Impact)',
+          pageRef: 'Page 3 · Para 3'
+        },
+        {
+          id: 'cold-4',
+          enTitle: 'Ensure heater ventilation against toxic fumes',
+          enDesc: 'Maintain proper cross-ventilation whenever using coal sigris or room heaters so residents do not inhale carbon monoxide.',
+          hiTitle: 'हीटर या सिगड़ी के साथ हवा की निकासी रखें',
+          hiDesc: 'कमरे में हीटर या कोयले की सिगड़ी जलाते समय खिड़की या रोशनदान खुला रखें ताकि जहरीली गैस न भरे।',
+          verbatim: '“Ensure proper ventilation while using heaters to avoid inhaling toxic fumes.”',
+          sectionRef: 'IMD Press Release · Sec 4.3 (Shelter Safety)',
+          pageRef: 'Page 3 · Para 5'
+        },
+        {
+          id: 'cold-5',
+          enTitle: 'Check for frostbite and hypothermia signs',
+          enDesc: 'Watch for numbness, pale skin, or uncontrollable shivering; warm affected areas gradually with lukewarm water, never direct flame.',
+          hiTitle: 'शीतदंश और हाइपोथर्मिया के लक्षणों की जांच करें',
+          hiDesc: 'सुन्नपन, त्वचा का पीला पड़ना या तेज कंपकंपी पर ध्यान दें; प्रभावित हिस्से को गुनगुने पानी से धीरे-धीरे गर्म करें, सीधे आग से नहीं।',
+          verbatim: '“Watch out for signs of frostbite (numbness, white or pale appearance on fingers, toes, earlobes) and treat with lukewarm water.”',
+          sectionRef: 'IMD Press Release · Sec 4.4 (Medical Advisory)',
+          pageRef: 'Page 4 · Para 1'
+        }
+      ],
+      fog: [
+        {
+          id: 'fog-1',
+          enTitle: 'Avoid non-essential outings in dense fog',
+          enDesc: 'Advise shelter residents to stay indoors during late-night and early-morning very dense fog windows.',
+          hiTitle: 'घने कोहरे में अनावश्यक बाहर निकलने से बचें',
+          hiDesc: 'देर रात और सुबह के बहुत घने कोहरे के समय आश्रय निवासियों को अंदर ही रहने की सलाह दें।',
+          verbatim: '“Avoid outings unless emergency during dense to very dense fog hours in late night and early morning.”',
+          sectionRef: 'IMD Press Release · Sec 5.1 (Dense Fog Advisory)',
+          pageRef: 'Page 4 · Para 3'
+        },
+        {
+          id: 'fog-2',
+          enTitle: 'Cover face and airways outdoors',
+          enDesc: 'Provide clean cloth masks or mufflers to protect elderly residents and those with asthma from cold, polluted fog air.',
+          hiTitle: 'बाहर जाते समय चेहरा और नाक ढकें',
+          hiDesc: 'बुजुर्गों और सांस के मरीजों को ठंडी व प्रदूषित कोहरे की हवा से बचाने के लिए मास्क या गमछा दें।',
+          verbatim: '“Cover face while stepping out to protect respiratory tract from dense fog and suspended pollutants.”',
+          sectionRef: 'IMD Press Release · Sec 5.1 (Health Impact)',
+          pageRef: 'Page 4 · Para 4'
+        },
+        {
+          id: 'fog-3',
+          enTitle: 'Enforce visibility and transport caution',
+          enDesc: 'Equip night-patrol staff with reflective vests and flashlights; warn residents crossing nearby roads of <50m visibility.',
+          hiTitle: 'कम दृश्यता और यातायात से सावधानी बरतें',
+          hiDesc: 'रात्रि गश्त दल को रिफ्लेक्टिव जैकेट और टॉर्च दें; निवासियों को 50 मीटर से कम दृश्यता वाले मार्गों से सचेत करें।',
+          verbatim: '“Be careful while driving or walking on roads as visibility may drop below 50 meters in isolated pockets.”',
+          sectionRef: 'IMD Press Release · Sec 5.2 (Transport & Visibility)',
+          pageRef: 'Page 5 · Para 1'
+        }
+      ]
+    };
+
+    const STATE_META = {
+      up: {
+        enName: 'Uttar Pradesh',
+        hiName: 'उत्तर प्रदेश',
+        ddbKey: 'ChetavniBulletins · UP#2026-12-20',
+        coldEn: 'Severe Cold Day',
+        coldHi: 'अत्यधिक ठंडा दिन',
+        fogEn: 'Very Dense Fog',
+        fogHi: 'बहुत घना कोहरा'
+      },
+      bihar: {
+        enName: 'Bihar',
+        hiName: 'बिहार',
+        ddbKey: 'ChetavniBulletins · BR#2026-12-20',
+        coldEn: 'Cold Day Conditions',
+        coldHi: 'ठंडे दिन की स्थिति',
+        fogEn: 'Dense Fog',
+        fogHi: 'घना कोहरा'
+      },
+      uk: {
+        enName: 'Uttarakhand',
+        hiName: 'उत्तराखंड',
+        ddbKey: 'ChetavniBulletins · UK#2026-12-20',
+        coldEn: 'Severe Cold Wave',
+        coldHi: 'गंभीर शीतलहर',
+        fogEn: 'Dense Fog (Plains)',
+        fogHi: 'घना कोहरा (मैदानी क्षेत्र)'
+      },
+      hcd: {
+        enName: 'Haryana Chandigarh & Delhi',
+        hiName: 'हरियाणा, चंडीगढ़ और दिल्ली',
+        ddbKey: 'ChetavniBulletins · DL#2026-12-20',
+        coldEn: 'Cold Day',
+        coldHi: 'ठंडा दिन',
+        fogEn: 'Very Dense Fog',
+        fogHi: 'बहुत घना कोहरा'
+      },
+      hp: {
+        enName: 'Himachal Pradesh',
+        hiName: 'हिमाचल प्रदेश',
+        ddbKey: 'ChetavniBulletins · HP#2026-12-20',
+        coldEn: 'Severe Cold Wave & Frost',
+        coldHi: 'गंभीर शीतलहर और पाला',
+        fogEn: 'Morning Valley Fog',
+        fogHi: 'सुबह का घाटी कोहरा'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentState = 'up';
+    let selectedActionId = 'cold-1';
+    let isPlaying = false;
+
+    function getAllActions() {
+      return [...ACTION_DATA.cold, ...ACTION_DATA.fog];
+    }
+
+    function renderChecklists() {
+      const renderGroup = (items, containerId) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items.map((item) => {
+          const isSelected = item.id === selectedActionId;
+          const title = currentLang === 'en' ? item.enTitle : item.hiTitle;
+          const desc = currentLang === 'en' ? item.enDesc : item.hiDesc;
+          const titleFont = currentLang === 'en' ? 'font-title text-title-md' : 'font-devanagari text-devanagari-lg font-semibold';
+          const descFont = currentLang === 'en' ? 'font-body text-body-md' : 'font-devanagari text-devanagari-sm';
+          const rowBg = isSelected
+            ? 'bg-light-primary-tint/60 border-light-primary'
+            : 'bg-light-surface hover:bg-light-surface-container-low border-transparent';
+
+          return `
+            <button
+              type="button"
+              role="option"
+              aria-selected="${isSelected}"
+              onclick="selectAction('${item.id}')"
+              class="w-full text-left p-gutter-md rounded-md border ${rowBg} transition-colors duration-state-change ease-state-change flex items-start gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span class="material-symbols-outlined text-headline-md mt-gutter-xs shrink-0 ${isSelected ? 'text-light-primary' : 'text-light-on-surface-variant'}" aria-hidden="true">
+                ${isSelected ? 'check_circle' : 'radio_button_unchecked'}
+              </span>
+              <span class="flex-1 flex flex-col gap-gutter-xs">
+                <span class="${titleFont} text-light-on-surface">${title}</span>
+                <span class="${descFont} text-light-on-surface-variant text-pretty">${desc}</span>
+              </span>
+              <span class="material-symbols-outlined text-headline-md shrink-0 mt-gutter-xs ${isSelected ? 'text-light-primary' : 'text-light-outline-variant'}" aria-hidden="true">
+                arrow_forward
+              </span>
+            </button>
+          `;
+        }).join('');
+      };
+
+      renderGroup(ACTION_DATA.cold, 'cold-checklist');
+      renderGroup(ACTION_DATA.fog, 'fog-checklist');
+    }
+
+    function updateTracePanel() {
+      const item = getAllActions().find((a) => a.id === selectedActionId) || ACTION_DATA.cold[0];
+      document.getElementById('trace-selected-title').textContent =
+        currentLang === 'en' ? item.enTitle : item.hiTitle;
+      document.getElementById('trace-verbatim').textContent = item.verbatim;
+      document.getElementById('trace-section-ref').textContent = item.sectionRef;
+      document.getElementById('trace-page-ref').textContent = item.pageRef;
+    }
+
+    function updateStaticCopy() {
+      const meta = STATE_META[currentState];
+      document.getElementById('state-heading').textContent =
+        currentLang === 'en' ? meta.enName : meta.hiName;
+      document.getElementById('hazard-cold-label').textContent =
+        currentLang === 'en' ? meta.coldEn : meta.coldHi;
+      document.getElementById('hazard-fog-label').textContent =
+        currentLang === 'en' ? meta.fogEn : meta.fogHi;
+      document.getElementById('aws-ddb-id').textContent = meta.ddbKey;
+
+      if (currentLang === 'en') {
+        document.getElementById('brand-subtitle').textContent = 'IMD Bulletin to Grounded Shelter Action';
+        document.getElementById('state-label').textContent = 'State / Region';
+        document.getElementById('btn-upload-label').textContent = 'Upload IMD PDF';
+        document.getElementById('btn-replay-label').textContent = 'Load 20 Dec 2026 Replay';
+        document.getElementById('trust-readout').textContent = '100% Traced to IMD Source · 0 Invented Lines';
+        document.getElementById('bulletin-tag').textContent = 'Night-Shelter Caretaker Brief';
+        document.getElementById('click-hint').textContent =
+          'Select any action item below to inspect its exact verbatim source sentence in the official IMD Press Release.';
+        document.getElementById('cold-section-title').textContent = 'Cold Day Precautions';
+        document.getElementById('fog-section-title').textContent = 'Dense Fog Precautions';
+        document.getElementById('cold-count').textContent = '5 actions';
+        document.getElementById('fog-count').textContent = '3 actions';
+        document.getElementById('trace-panel-title').textContent = 'Grounded Source Trace';
+        document.getElementById('verified-label').textContent = 'Verified Exact Match';
+        document.getElementById('trace-action-label').textContent = 'SELECTED ACTION ITEM';
+        document.getElementById('aws-proof-title').textContent = 'AWS Storage Proof';
+      } else {
+        document.getElementById('brand-subtitle').textContent = 'आईएमडी बुलेटिन से प्रमाणित आश्रय निर्देश';
+        document.getElementById('state-label').textContent = 'राज्य / क्षेत्र';
+        document.getElementById('btn-upload-label').textContent = 'IMD PDF अपलोड करें';
+        document.getElementById('btn-replay-label').textContent = '20 दिसं 2026 रीप्ले लोड करें';
+        document.getElementById('trust-readout').textContent = '100% आईएमडी स्रोत से प्रमाणित · 0 काल्पनिक पंक्तियाँ';
+        document.getElementById('bulletin-tag').textContent = 'रैन-बसेरा केयरटेकर संक्षिप्त निर्देश';
+        document.getElementById('click-hint').textContent =
+          'आधिकारिक आईएमडी प्रेस विज्ञप्ति में उसका सटीक मूल वाक्य देखने के लिए नीचे किसी भी निर्देश पर क्लिक करें।';
+        document.getElementById('cold-section-title').textContent = 'शीत दिवस सावधानियाँ (Cold Day)';
+        document.getElementById('fog-section-title').textContent = 'घना कोहरा सावधानियाँ (Dense Fog)';
+        document.getElementById('cold-count').textContent = '5 निर्देश';
+        document.getElementById('fog-count').textContent = '3 निर्देश';
+        document.getElementById('trace-panel-title').textContent = 'सत्यापित मूल स्रोत (Source Trace)';
+        document.getElementById('verified-label').textContent = 'सटीक मिलान सत्यापित';
+        document.getElementById('trace-action-label').textContent = 'चयनित कार्य निर्देश';
+        document.getElementById('aws-proof-title').textContent = 'AWS स्टोरेज प्रमाण';
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const enBtn = document.getElementById('lang-en');
+      const hiBtn = document.getElementById('lang-hi');
+      if (lang === 'en') {
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change';
+        hiBtn.className = 'px-gutter-md py-gutter-xs rounded-full font-devanagari text-devanagari-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+      } else {
+        hiBtn.className = 'px-gutter-md py-gutter-xs rounded-full font-devanagari text-devanagari-sm bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change';
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+      }
+      updateStaticCopy();
+      renderChecklists();
+      updateTracePanel();
+    }
+
+    function selectState(stateKey) {
+      currentState = stateKey;
+      updateStaticCopy();
+    }
+
+    function selectAction(actionId) {
+      selectedActionId = actionId;
+      renderChecklists();
+      updateTracePanel();
+    }
+
+    function toggleAudio() {
+      isPlaying = !isPlaying;
+      const icon = document.getElementById('listen-icon');
+      const label = document.getElementById('listen-label');
+      if (isPlaying) {
+        icon.textContent = 'stop_circle';
+        label.textContent = currentLang === 'en' ? 'Playing · Stop' : 'चल रहा है · रोकें';
+      } else {
+        icon.textContent = 'volume_up';
+        label.textContent = 'Listen / सुनें';
+      }
+    }
+
+    function handlePdfUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById('aws-s3-key').textContent = `s3://chetavni-bulletins/${file.name}`;
+      document.getElementById('bulletin-date').textContent = '20 Dec 2026';
+    }
+
+    function loadReplay() {
+      currentState = 'up';
+      document.getElementById('state-selector').value = 'up';
+      document.getElementById('aws-s3-key').textContent = 's3://chetavni-bulletins/2026-12-20.pdf';
+      document.getElementById('bulletin-date').textContent = '20 Dec 2026';
+      selectedActionId = 'cold-1';
+      updateStaticCopy();
+      renderChecklists();
+      updateTracePanel();
+    }
+
+    // Initialize initial render
+    updateStaticCopy();
+    renderChecklists();
+    updateTracePanel();
+  </script>
+
+
+</body></html>

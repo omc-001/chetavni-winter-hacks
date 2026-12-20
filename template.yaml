@@ -1,0 +1,66 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Chetavni IMD bulletin parser and source-grounded action cards
+
+Resources:
+  Bulletins:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ChetavniBulletins
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: bulletin_id
+          AttributeType: S
+        - AttributeName: item_type
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bulletin_id
+          KeyType: HASH
+        - AttributeName: item_type
+          KeyType: RANGE
+  Uploads:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  Parser:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: backend.app.handler
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 512
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Bulletins
+          S3_BUCKET: !Ref Uploads
+          LOCALSTACK_ENDPOINT: ''
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref Bulletins
+        - S3WritePolicy:
+            BucketName: !Ref Uploads
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - '*'
+          AllowMethods:
+            - GET
+            - POST
+          AllowHeaders:
+            - content-type
+          MaxAge: 600
+
+Outputs:
+  ParserFunctionUrl:
+    Description: Lambda Function URL for GET /api/replay and POST /api/upload
+    Value: !GetAtt ParserUrl.FunctionUrl
