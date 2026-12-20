@@ -1,5 +1,8 @@
 # Chetavni · चेतावनी
 
+**Live Demo (Desktop & Mobile):** https://omc-001.github.io/chetavni-winter-hacks/frontend/  
+**Live AWS Lambda Endpoint (p-south-1):** https://gaizxm7kh3gzh3x6is35fqqesa0bzoas.lambda-url.ap-south-1.on.aws/
+
 Chetavni turns an official IMD cold-weather press release into concise, role-based actions for a Night-Shelter Caretaker. Each action retains a verbatim source quote so a reviewer can inspect its grounding. The UI is bilingual (English/Hindi); no LLM or invented temperature threshold is used.
 
 ## Architecture
@@ -58,3 +61,4 @@ The official replay PDF is included at `sample/imd_20_12_2026.pdf`; the original
 ## Data behavior
 
 The parser extracts supported cold day and fog warnings and only keeps action items with source text present in the extracted PDF. It groups the response by region and stores the PDF in S3 plus bulletin/cards records in DynamoDB when storage is available. The footer states: “Independent prototype, not affiliated with IMD.”
+
